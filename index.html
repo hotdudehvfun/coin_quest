@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4fa9f5">
+<title>Pixel Vault</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="frame">
+  <div class="map">
+    <div class="banner cut"><img src="icon-192.png" alt=""><h1>PIXEL VAULT</h1></div>
+    <div class="lcd cut" id="eye">
+      <div class="scr"><small>NET WORTH</small><div class="amt" id="total">₹0</div></div>
+    </div>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <div class="list" id="list"></div>
+    <div class="tools">
+      <button class="pill" id="exp">EXPORT</button>
+      <button class="pill" id="imp">IMPORT</button>
+      <input type="file" id="file" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</div>
+
+<div class="dock">
+  <button class="pill g cut" id="add">+ ADD</button>
+  <button class="pill cut" id="xfer">TRANSFER</button>
+</div>
+
+<div class="modal" id="modal">
+  <form class="sheet cut" id="form" autocomplete="off">
+    <h2 id="mt">NEW ACCOUNT</h2>
+    <label for="n">NAME</label>
+    <input id="n" required maxlength="40" placeholder="e.g. Flexi Cap Fund">
+    <label for="t">TYPE</label>
+    <input id="t" required maxlength="24" list="types" placeholder="MF, FD, PPF, Stocks...">
+    <datalist id="types"><option>Mutual Fund</option><option>Contra Fund</option><option>Stocks</option><option>Fixed Deposit</option><option>PPF</option><option>EPF</option><option>Gold</option><option>Savings</option><option>Cash</option></datalist>
+    <label for="b">BALANCE (₹)</label>
+    <input id="b" required inputmode="decimal" placeholder="0">
+    <div class="row">
+      <button type="button" class="pill cut" id="cancel">BACK</button>
+      <button type="button" class="pill r cut" id="rm" hidden>DELETE</button>
+      <button class="pill g cut">SAVE</button>
+    </div>
+  </form>
+</div>
+
+
+<div class="modal" id="tmodal">
+  <form class="sheet cut" id="tform" autocomplete="off">
+    <h2>TRANSFER FUNDS</h2>
+    <label for="from">FROM</label>
+    <select id="from"></select>
+    <div class="avail" id="avail"></div>
+    <label for="to">TO</label>
+    <select id="to"></select>
+    <label for="amt">AMOUNT (₹)</label>
+    <input id="amt" required inputmode="decimal" placeholder="0">
+    <div class="row">
+      <button type="button" class="pill cut" id="tcancel">BACK</button>
+      <button class="pill g cut">MOVE</button>
+    </div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

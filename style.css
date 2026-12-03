@@ -1,0 +1,382 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #0a0a0e;
+    --panel: #131318;
+    --panel2: #1a1a21;
+    --line: #26262f;
+    --text: #ececf1;
+    --dim: #8b8b97;
+    --acc: #3ddc84
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    background: var(--bg)
+}
+
+body {
+    color: var(--text);
+    font: 15px/1.4 Inter, system-ui, -apple-system, sans-serif;
+    padding-top: env(safe-area-inset-top);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+}
+
+h1,
+h2,
+button,
+label,
+small,
+.amt,
+.tok {
+    font-family: inherit
+}
+
+.frame {
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 20px 16px 120px
+}
+
+.map {
+    padding: 0
+}
+
+.banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px
+}
+
+.banner img {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    image-rendering: pixelated
+}
+
+.banner h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.01em
+}
+
+.lcd {
+    padding: 22px 20px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(160deg, var(--panel2), var(--panel))
+}
+
+.scr small {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dim)
+}
+
+.amt {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--acc);
+    word-break: break-all;
+    font-variant-numeric: tabular-nums
+}
+
+.bar {
+    display: flex;
+    gap: 3px;
+    height: 8px;
+    margin-top: 16px
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--acc) !important
+}
+
+.bar i:nth-child(2) {
+    opacity: .7
+}
+
+.bar i:nth-child(3) {
+    opacity: .5
+}
+
+.bar i:nth-child(4) {
+    opacity: .35
+}
+
+.bar i:nth-child(n+5) {
+    opacity: .22
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--dim)
+}
+
+.legend b {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--acc) !important
+}
+
+.legend span:nth-child(2) b {
+    opacity: .7
+}
+
+.legend span:nth-child(3) b {
+    opacity: .5
+}
+
+.legend span:nth-child(4) b {
+    opacity: .35
+}
+
+.legend span:nth-child(n+5) b {
+    opacity: .22
+}
+
+.list {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px
+}
+
+.acc {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text);
+    font: inherit;
+    background: var(--panel);
+    transition: border-color .15s, background .15s
+}
+
+.acc:hover {
+    background: var(--panel2)
+}
+
+.acc:active {
+    border-color: var(--acc)
+}
+
+.tok {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--acc);
+    background: rgba(61, 220, 132, .12) !important
+}
+
+.mid {
+    flex: 1;
+    min-width: 0
+}
+
+.nm {
+    display: block;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.ty {
+    font-size: 13px;
+    color: var(--dim)
+}
+
+.bal {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums
+}
+
+.empty {
+    padding: 36px 16px;
+    text-align: center;
+    color: var(--dim);
+    border: 1px dashed var(--line);
+    border-radius: 16px
+}
+
+.dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 28px 16px calc(16px + env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--bg) 45%)
+}
+
+.dock .pill {
+    flex: 1;
+    max-width: 220px
+}
+
+.pill {
+    border: 1px solid var(--line);
+    padding: 14px 18px;
+    font: 600 14px Inter, system-ui, sans-serif;
+    color: var(--text);
+    background: var(--panel2);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform .1s, filter .15s
+}
+
+.pill:active {
+    transform: scale(.97)
+}
+
+.pill:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px
+}
+
+.pill.g {
+    background: var(--acc);
+    border-color: var(--acc);
+    color: #04130a
+}
+
+.pill.r {
+    color: var(--dim)
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, .7);
+    backdrop-filter: blur(4px)
+}
+
+.modal.on {
+    display: flex
+}
+
+.sheet {
+    width: 100%;
+    max-width: 480px;
+    padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 24px 24px 0 0
+}
+
+.sheet h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 700
+}
+
+label {
+    display: block;
+    margin: 16px 0 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dim)
+}
+
+input {
+    width: 100%;
+    padding: 13px 14px;
+    font: 16px Inter, system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px
+}
+
+input:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 1px;
+    border-color: var(--acc)
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px
+}
+
+.row .pill {
+    flex: 1;
+    padding: 14px 6px
+}
+
+.tools {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px
+}
+
+.tools .pill {
+    flex: 1
+}
+
+select {
+    width: 100%;
+    padding: 13px 14px;
+    font: 16px Inter, system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px
+}
+
+select:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 1px;
+    border-color: var(--acc)
+}
+
+.avail {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--dim)
+}
+
+.dock .pill {
+    padding-left: 8px;
+    padding-right: 8px
+}
