@@ -24,8 +24,7 @@ body {
     color: var(--text);
     font: 15px/1.4 Inter, system-ui, -apple-system, sans-serif;
     padding-top: env(safe-area-inset-top);
-    -webkit-font-smoothing: antialiased;
-    user-select: none;
+    -webkit-font-smoothing: antialiased
 }
 
 h1,
@@ -94,36 +93,6 @@ small,
     font-variant-numeric: tabular-nums
 }
 
-.bar {
-    display: flex;
-    gap: 3px;
-    height: 8px;
-    margin-top: 16px
-}
-
-.bar i {
-    display: block;
-    height: 100%;
-    border-radius: 4px;
-    background: var(--acc) !important
-}
-
-.bar i:nth-child(2) {
-    opacity: .7
-}
-
-.bar i:nth-child(3) {
-    opacity: .5
-}
-
-.bar i:nth-child(4) {
-    opacity: .35
-}
-
-.bar i:nth-child(n+5) {
-    opacity: .22
-}
-
 .legend {
     display: flex;
     flex-wrap: wrap;
@@ -138,24 +107,7 @@ small,
     width: 8px;
     height: 8px;
     margin-right: 6px;
-    border-radius: 50%;
-    background: var(--acc) !important
-}
-
-.legend span:nth-child(2) b {
-    opacity: .7
-}
-
-.legend span:nth-child(3) b {
-    opacity: .5
-}
-
-.legend span:nth-child(4) b {
-    opacity: .35
-}
-
-.legend span:nth-child(n+5) b {
-    opacity: .22
+    border-radius: 50%
 }
 
 .list {
@@ -197,8 +149,7 @@ small,
     border-radius: 12px;
     font-size: 15px;
     font-weight: 700;
-    color: var(--acc);
-    background: rgba(61, 220, 132, .12) !important
+    color: #0a0a0e
 }
 
 .mid {
@@ -379,4 +330,75 @@ select:focus-visible {
 .dock .pill {
     padding-left: 8px;
     padding-right: 8px
+}
+
+.alloc {
+    margin-top: 18px;
+    padding: 18px 16px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--panel);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent
+}
+
+.alloc:focus-visible {
+    outline: 2px solid var(--acc)
+}
+
+#donut {
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    margin: 0 auto
+}
+
+.legend {
+    justify-content: center
+}
+
+.hint {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--dim)
+}
+
+.crow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 4px;
+    border-bottom: 1px solid var(--line)
+}
+
+.crow b {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 4px
+}
+
+.cn {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600
+}
+
+.ca {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums
+}
+
+.cp {
+    width: 44px;
+    text-align: right;
+    font-size: 13px;
+    color: var(--dim)
+}
+.app-icon-emoji {
+    font-size: x-large;
 }

@@ -14,12 +14,20 @@
 <body>
 <div class="frame">
   <div class="map">
-    <div class="banner cut"><img src="icon-192.png" alt=""><h1>PIXEL VAULT</h1></div>
-    <div class="lcd cut" id="eye">
-      <div class="scr"><small>NET WORTH</small><div class="amt" id="total">₹0</div></div>
+    <div class="banner cut">
+      <span class="app-icon-emoji">💸</span>
+      <h1>My Vault</h1></div>
+    <div class="lcd cut">
+      <div class="scr"><small>Net Worth</small><div class="amt" id="total">₹0</div></div>
     </div>
-    <div class="bar" id="bar"></div>
-    <div class="legend" id="legend"></div>
+    <div class="alloc" id="alloc" role="button" tabindex="0" aria-label="Allocation by category. Tap to switch between chart and amounts">
+      <div id="donutView">
+        <svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Donut chart of balance share by category"></svg>
+        <div class="legend" id="legend"></div>
+        <div class="hint">Tap for amounts</div>
+      </div>
+      <div id="catView" hidden></div>
+    </div>
     <div class="list" id="list"></div>
     <div class="tools">
       <button class="pill" id="exp">EXPORT</button>
@@ -32,6 +40,7 @@
 <div class="dock">
   <button class="pill g cut" id="add">+ ADD</button>
   <button class="pill cut" id="xfer">TRANSFER</button>
+  <button class="pill cut" id="eye" aria-label="Hide or show balances">HIDE</button>
 </div>
 
 <div class="modal" id="modal">
@@ -51,8 +60,6 @@
     </div>
   </form>
 </div>
-
-
 <div class="modal" id="tmodal">
   <form class="sheet cut" id="tform" autocomplete="off">
     <h2>TRANSFER FUNDS</h2>
